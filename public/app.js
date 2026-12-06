@@ -390,6 +390,9 @@ function renderWeek() {
       <div class="week-actions">
         <button class="pill-btn" id="gen-week">生成采购清单</button>
         <button class="pill-btn" id="clear-week">清空</button>
+        <button class="pill-btn" id="backup-data">备份数据</button>
+        <button class="pill-btn" id="restore-data">恢复备份</button>
+        <input type="file" id="restore-file" accept="application/json" hidden />
       </div>
     </div>
     ${WEEK_DAYS.map(([k, label]) => {
@@ -407,6 +410,17 @@ function renderWeek() {
       </div>`;
     }).join('')}`;
   $('#clear-week').onclick = async () => commit((n) => WEEK_DAYS.forEach(([k]) => n.week[k] = []));
+  $('#backup-data').onclick = () => { window.location.href = '/api/export'; };
+  $('#restore-data').onclick = () => $('#restore-file').click();
+  $('#restore-file').onchange = async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const text = await file.text();
+    const res = await fetch('/api/import', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: text });
+    if (res.ok) { toast('备份已恢复'); await loadState(); render(); }
+    else toast('恢复失败，文件可能不匹配');
+    e.target.value = '';
+  };
   $('#gen-week').onclick = async () => {
     const ok = await commit((n) => {
       WEEK_DAYS.forEach(([k, label]) => n.week[k].forEach((it) => {

@@ -72,6 +72,34 @@ const server = http.createServer((req, res) => {
     return res.end(JSON.stringify(state));
   }
 
+  if (req.method === 'GET' && url === '/api/export') {
+    res.writeHead(200, {
+      'Content-Type': 'application/json; charset=utf-8',
+      'Content-Disposition': 'attachment; filename="family-kitchen-backup.json"'
+    });
+    return res.end(JSON.stringify(state, null, 2));
+  }
+
+  if (req.method === 'POST' && url === '/api/import') {
+    let body = '';
+    req.on('data', (c) => { body += c; if (body.length > 5e6) req.destroy(); });
+    req.on('end', () => {
+      try {
+        const data = JSON.parse(body);
+        if (!data || typeof data !== 'object' || !Array.isArray(data.dishes)) throw new Error('备份文件格式不正确');
+        state = { version: 0, ...data };
+        persist();
+        broadcast();
+        res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify({ ok: true }));
+      } catch (e) {
+        res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify({ error: e.message }));
+      }
+    });
+    return;
+  }
+
   if (req.method === 'POST' && url === '/api/update') {
     let body = '';
     req.on('data', (c) => { body += c; if (body.length > 5e6) req.destroy(); });
