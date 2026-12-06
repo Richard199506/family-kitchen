@@ -37,24 +37,40 @@ node server.js          # 默认 3000 端口，可用 PORT=8080 node server.js �
 - 同一 WiFi 下：手机浏览器访问 `http://主机局域网IP:3000` 即可全家同步
 - 数据保存在 `data/store.json`，备份这一个文件就等于备份全部数据；删除它会自动恢复初始菜谱
 
-## 长期固定地址部署（推荐）
+## 长期固定地址部署（Render 免费方案）
 
-代码零外部数据库依赖，任何能跑 Node 的平台都能直接部署：
+项目已带 `render.yaml`、`Procfile` 和 `package.json` 启动脚本，Render 可自动识别。
 
-- **Render**（免费，推荐）：新建 Web Service → 连接你的 Git 仓库 → Start Command 填 `node server.js` → 部署，得到固定 https 网址
-- **Fly.io / Railway / 腾讯云 / 阿里云**：直接运行 `node server.js`，平台会自动托管
-- 注意持久化：平台若重置磁盘，`data/store.json` 会复位，重要数据建议定期下载该文件备份
+1. 把本目录推到一个 GitHub 仓库（私有/公开均可）
+2. 登录 [Render](https://render.com) → **New → Web Service** → 连接该仓库
+3. 平台自动识别：Build 命令 `npm install`，启动命令 `npm start`，端口读环境变量 `PORT`
+4. 部署完成后得到固定地址 `https://<服务名>.onrender.com`，全家设备打开即同步
+
+> 免费版说明：闲置约 15 分钟会休眠，再次打开冷启动需 30–60 秒；实例磁盘在重新部署后会清空，点菜数据请定期在「周计划 → 备份数据」导出 JSON 留存，换新实例后用「恢复备份」导回。
+
+### 数据备份与恢复
+
+- **备份**：周计划页点「备份数据」，下载 `family-kitchen-backup.json`（也可直接访问 `/api/export`）
+- **恢复**：周计划页点「恢复备份」选择该 JSON 文件即可（接口 `/api/import`）
+
+## 其他可部署平台
+
+- **Fly.io / Railway / 腾讯云 / 阿里云**：运行 `npm start` 即可，平台自动托管
+- 注意持久化：平台若重置磁盘，`data/store.json` 会复位，重要数据先导出备份
 
 ## 目录结构
 
 ```
 family-kitchen/
-├── server.js          # 后端：静态托管 + 状态 API + WebSocket + 文件持久化
+├── server.js          # 后端：静态托管 + 状态 API + WebSocket + 文件持久化 + 备份/导入
+├── render.yaml       # Render 部署配置
+├── Procfile          # 兼容 Heroku/Railway 启动声明
 ├── data/
-│   ├── seed.json      # 初始菜谱（18 道菜及食材）
-│   └── store.json     # 运行后自动生成的实际数据
+│   ├── seed.json      # 初始菜谱及食材
+│   └── store.json     # 运行后自动生成的实际数据（不入库）
 └── public/            # 前端页面
     ├── index.html
     ├── style.css
-    └── app.js
+    ├── app.js
+    └── images/        # 菜品照片与横幅/背景插画
 ```
