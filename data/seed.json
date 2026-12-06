@@ -1,0 +1,121 @@
+{
+  "version": 0,
+  "dishes": [
+    { "id": "d1", "name": "黄焖鸡", "category": "肉菜", "emoji": "🥘", "image": "images/huangmenji.jpg", "durationMin": 35,
+      "ingredients": [
+        { "name": "鸡腿", "qty": 2, "unit": "个" },
+        { "name": "青椒", "qty": 1, "unit": "个" },
+        { "name": "香菇", "qty": 100, "unit": "克" },
+        { "name": "生姜", "qty": 1, "unit": "块" }
+      ] },
+    { "id": "d2", "name": "可乐鸡翅", "category": "肉菜", "emoji": "🍗", "image": "images/kele.jpg", "durationMin": 30,
+      "ingredients": [
+        { "name": "鸡翅", "qty": 12, "unit": "个" },
+        { "name": "可乐", "qty": 1, "unit": "听" },
+        { "name": "生姜", "qty": 1, "unit": "块" }
+      ] },
+    { "id": "d3", "name": "辣子鸡", "category": "肉菜", "emoji": "🌶️", "image": "images/laziji.jpg", "durationMin": 40,
+      "ingredients": [
+        { "name": "鸡腿肉", "qty": 500, "unit": "克" },
+        { "name": "干辣椒", "qty": 50, "unit": "克" },
+        { "name": "花椒", "qty": 10, "unit": "克" }
+      ] },
+    { "id": "d4", "name": "蒜香鸡翅", "category": "肉菜", "emoji": "🧄", "image": "images/suanxiang.jpg", "durationMin": 25,
+      "ingredients": [
+        { "name": "鸡翅", "qty": 10, "unit": "个" },
+        { "name": "大蒜", "qty": 1, "unit": "头" }
+      ] },
+    { "id": "d5", "name": "宫保鸡丁", "category": "肉菜", "emoji": "🍱", "image": "images/gongbao.jpg", "durationMin": 25,
+      "ingredients": [
+        { "name": "鸡胸肉", "qty": 2, "unit": "块" },
+        { "name": "花生米", "qty": 50, "unit": "克" },
+        { "name": "黄瓜", "qty": 1, "unit": "根" },
+        { "name": "胡萝卜", "qty": 1, "unit": "根" }
+      ] },
+    { "id": "d6", "name": "糖醋排骨", "category": "肉菜", "emoji": "🍖", "image": "images/tangcu.jpg", "durationMin": 45,
+      "ingredients": [
+        { "name": "排骨", "qty": 500, "unit": "克" },
+        { "name": "白糖", "qty": 30, "unit": "克" },
+        { "name": "香醋", "qty": 2, "unit": "勺" }
+      ] },
+    { "id": "d7", "name": "鱼香鸡丝", "category": "肉菜", "emoji": "🐟", "image": "images/yuxiang.jpg", "durationMin": 30,
+      "ingredients": [
+        { "name": "鸡胸肉", "qty": 300, "unit": "克" },
+        { "name": "木耳", "qty": 30, "unit": "克" },
+        { "name": "胡萝卜", "qty": 1, "unit": "根" },
+        { "name": "青椒", "qty": 1, "unit": "个" }
+      ] },
+    { "id": "d8", "name": "黄焖排骨", "category": "肉菜", "emoji": "🍲", "image": "images/huangmenpa.jpg", "durationMin": 45,
+      "ingredients": [
+        { "name": "排骨", "qty": 600, "unit": "克" },
+        { "name": "青椒", "qty": 1, "unit": "个" },
+        { "name": "土豆", "qty": 2, "unit": "个" }
+      ] },
+    { "id": "d9", "name": "西红柿炒蛋", "category": "素菜", "emoji": "🍅", "image": "images/tomato.jpg", "durationMin": 15,
+      "ingredients": [
+        { "name": "西红柿", "qty": 2, "unit": "个" },
+        { "name": "鸡蛋", "qty": 3, "unit": "个" }
+      ] },
+    { "id": "d10", "name": "蒜蓉西兰花", "category": "素菜", "emoji": "🥦", "durationMin": 15,
+      "ingredients": [
+        { "name": "西兰花", "qty": 1, "unit": "颗" },
+        { "name": "大蒜", "qty": 5, "unit": "瓣" }
+      ] },
+    { "id": "d11", "name": "麻婆豆腐", "category": "素菜", "emoji": "🫘", "durationMin": 20,
+      "ingredients": [
+        { "name": "嫩豆腐", "qty": 1, "unit": "盒" },
+        { "name": "肉末", "qty": 100, "unit": "克" },
+        { "name": "花椒", "qty": 5, "unit": "克" }
+      ] },
+    { "id": "d12", "name": "清炒时蔬", "category": "素菜", "emoji": "🥬", "durationMin": 10,
+      "ingredients": [
+        { "name": "青菜", "qty": 300, "unit": "克" },
+        { "name": "大蒜", "qty": 3, "unit": "瓣" }
+      ] },
+    { "id": "d13", "name": "蛋炒饭", "category": "主食", "emoji": "🍚", "durationMin": 15,
+      "ingredients": [
+        { "name": "米饭", "qty": 2, "unit": "碗" },
+        { "name": "鸡蛋", "qty": 2, "unit": "个" },
+        { "name": "小葱", "qty": null, "unit": "适量" }
+      ] },
+    { "id": "d14", "name": "葱油拌面", "category": "主食", "emoji": "🍜", "durationMin": 20,
+      "ingredients": [
+        { "name": "面条", "qty": 200, "unit": "克" },
+        { "name": "小葱", "qty": 1, "unit": "把" }
+      ] },
+    { "id": "d15", "name": "米饭", "category": "主食", "emoji": "🍙", "durationMin": 30,
+      "ingredients": [
+        { "name": "大米", "qty": 300, "unit": "克" }
+      ] },
+    { "id": "d16", "name": "薯条", "category": "小食", "emoji": "🍟", "image": "images/fries.jpg", "durationMin": 20,
+      "ingredients": [
+        { "name": "土豆", "qty": 2, "unit": "个" },
+        { "name": "番茄酱", "qty": 1, "unit": "袋" }
+      ] },
+    { "id": "d17", "name": "柠檬蜂蜜水", "category": "饮品", "emoji": "🍋", "durationMin": 5,
+      "ingredients": [
+        { "name": "柠檬", "qty": 1, "unit": "个" },
+        { "name": "蜂蜜", "qty": null, "unit": "适量" }
+      ] },
+    { "id": "d18", "name": "水果拼盘", "category": "水果", "emoji": "🍎", "durationMin": 10,
+      "ingredients": [
+        { "name": "苹果", "qty": 2, "unit": "个" },
+        { "name": "香蕉", "qty": 3, "unit": "根" },
+        { "name": "橙子", "qty": 2, "unit": "个" }
+      ] },
+    { "id": "d19", "name": "鸡胸沙拉", "category": "减肥餐", "emoji": "🥗", "durationMin": 15,
+      "ingredients": [
+        { "name": "鸡胸肉", "qty": 1, "unit": "块" },
+        { "name": "生菜", "qty": 1, "unit": "颗" },
+        { "name": "小番茄", "qty": 10, "unit": "个" }
+      ] },
+    { "id": "e1", "name": "卤味拼盘", "category": "买熟食", "emoji": "🍗", "external": true, "ingredients": [] },
+    { "id": "e2", "name": "火锅", "category": "外出吃大餐", "emoji": "🍲", "external": true, "ingredients": [] },
+    { "id": "e3", "name": "外卖炸鸡套餐", "category": "今天点外卖", "emoji": "🍱", "external": true, "ingredients": [] }
+  ],
+  "today": { "date": "", "items": [] },
+  "shopping": [],
+  "week": {
+    "mon": [], "tue": [], "wed": [], "thu": [], "fri": [], "sat": [], "sun": []
+  }
+}

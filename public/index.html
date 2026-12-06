@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="theme-color" content="#c98a7d" />
+<title>我家小厨房 · 家庭点餐</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div id="app">
+  <header class="hero">
+    <div class="hero-left">
+      <div class="chef-badge"><img src="images/chef.jpg" alt="厨师" /></div>
+      <div>
+        <h1>我家小厨房</h1>
+        <p>好好吃饭，日日有滋味</p>
+      </div>
+    </div>
+  </header>
+
+  <main id="view"></main>
+
+  <button class="fab" id="fab" title="刷新同步">⟳</button>
+
+  <nav class="tabbar">
+    <button class="tab" data-tab="recipes"><span class="ti">📖</span>菜谱</button>
+    <button class="tab" data-tab="today"><span class="ti">📋</span>今日菜单<i class="badge" id="badge-today"></i></button>
+    <button class="tab" data-tab="shopping"><span class="ti">🛒</span>采购清单<i class="badge" id="badge-shop"></i></button>
+    <button class="tab" data-tab="week"><span class="ti">🗓️</span>周计划</button>
+  </nav>
+</div>
+
+<div class="modal-mask" id="modal-mask">
+  <div class="modal" id="modal"></div>
+</div>
+
+<div id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>

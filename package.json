@@ -1,0 +1,17 @@
+{
+  "name": "family-kitchen",
+  "version": "1.0.0",
+  "description": "家庭点餐与采购清单系统，多设备实时同步",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "ws": "^8.23.1"
+  }
+}
